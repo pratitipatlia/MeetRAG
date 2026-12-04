@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Editor
+.vscode/
+
+# Generated data
+downloads/*
+!downloads/.gitkeep
+chroma_db/
+*.mp3
+*.mp4
+*.wav
+*.m4a
