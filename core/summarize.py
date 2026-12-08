@@ -42,3 +42,23 @@ def summarize(transcript: str)-> str:
     )
 
     return combined_chain.invoke(combined)
+
+
+def generated_title(transcript : str) -> str:
+    llm = get_llm()
+
+
+    title_chain ={
+        RunnablePassthrough() | RunnableLambda(lambda x:{"text":x}) |
+        ChatPromptTemplate.from_messages([
+            (
+            "system",
+            "Based on the meeting transcription, generate a short professional meeting title (max 8 words). only return the title nothing else"
+            ),
+            ("human" "{text}"),
+        ])
+        | llm
+        | StrOutputParser()
+    }
+
+    return title_chain.invoke(transcript[:2000])
